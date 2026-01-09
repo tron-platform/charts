@@ -1,0 +1,344 @@
+# Default values for tron
+# This is a YAML-formatted file.
+#
+# Ingress está habilitado por padrão. Para usar Gateway API, desabilite o Ingress
+# e habilite o Gateway API nas seções api.gateway e portal.gateway.
+
+global:
+  imageRegistry: ""
+  imagePullSecrets: []
+  storageClass: ""
+
+# API Configuration
+api:
+  enabled: true
+  image:
+    registry: ""
+    repository: tron-platform/tron-api
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  
+  replicaCount: 2
+  
+  service:
+    type: ClusterIP
+    port: 8000
+    targetPort: 8000
+  
+  ingress:
+    enabled: true
+    className: ""
+    annotations: {}
+    hosts:
+      - host: tron-api.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+  
+  # Gateway API Configuration (alternative to Ingress)
+  gateway:
+    enabled: false
+    gatewayRef:
+      name: ""
+      namespace: ""
+    hostnames:
+      - tron-api.local
+    rules:
+      - path: /
+        pathType: PathPrefix
+    tls:
+      enabled: false
+      mode: Terminate
+      certificateRefs: []
+  
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+  
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 80
+    targetMemoryUtilizationPercentage: 80
+  
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+  
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  
+  podAnnotations: {}
+  podLabels: {}
+  
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: false
+    capabilities:
+      drop:
+        - ALL
+  
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: http
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: http
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+  
+  startupProbe:
+    httpGet:
+      path: /health
+      port: http
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 30
+  
+  env: []
+  envFrom: []
+  
+  extraVolumes: []
+  extraVolumeMounts: []
+
+# Portal Configuration
+portal:
+  enabled: true
+  image:
+    registry: ""
+    repository: tron-platform/tron-portal
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  
+  replicaCount: 2
+  
+  service:
+    type: ClusterIP
+    port: 3000
+    targetPort: 3000
+  
+  ingress:
+    enabled: true
+    className: ""
+    annotations: {}
+    hosts:
+      - host: tron-portal.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+  
+  # Gateway API Configuration (alternative to Ingress)
+  gateway:
+    enabled: false
+    gatewayRef:
+      name: ""
+      namespace: ""
+    hostnames:
+      - tron-portal.local
+    rules:
+      - path: /
+        pathType: PathPrefix
+    tls:
+      enabled: false
+      mode: Terminate
+      certificateRefs: []
+  
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 80
+    targetMemoryUtilizationPercentage: 80
+  
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+  
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  
+  podAnnotations: {}
+  podLabels: {}
+  
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: false
+    capabilities:
+      drop:
+        - ALL
+  
+  livenessProbe:
+    httpGet:
+      path: /
+      port: http
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  
+  readinessProbe:
+    httpGet:
+      path: /
+      port: http
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+  
+  startupProbe:
+    httpGet:
+      path: /
+      port: http
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 30
+  
+  env: []
+  envFrom: []
+
+# Database Configuration
+postgresql:
+  enabled: true
+  auth:
+    postgresPassword: ""
+    database: tron
+    username: tron
+    password: ""
+  primary:
+    persistence:
+      enabled: true
+      size: 20Gi
+      storageClass: ""
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1Gi
+      requests:
+        cpu: 500m
+        memory: 512Mi
+  metrics:
+    enabled: true
+
+# External Database Configuration (if not using included PostgreSQL)
+externalDatabase:
+  enabled: false
+  host: ""
+  port: 5432
+  database: tron
+  username: tron
+  password: ""
+  existingSecret: ""
+  secretKeys:
+    passwordKey: password
+
+# Application Configuration
+config:
+  # API Configuration
+  apiUrl: "http://tron-api:8000"
+  portalUrl: "http://tron-portal:3000"
+  
+  # Database Configuration
+  database:
+    host: ""
+    port: 5432
+    name: tron
+    user: tron
+    password: ""
+  
+  # JWT Configuration
+  jwt:
+    # Secret para assinar tokens JWT. Se vazio, será gerado automaticamente.
+    # IMPORTANTE: Em produção, defina um valor fixo para evitar regeneração.
+    secret: ""
+    algorithm: HS256
+    accessTokenExpireMinutes: 30
+  
+  # API Token Configuration
+  apiToken:
+    # Secret para gerar API tokens. Se vazio, será gerado automaticamente.
+    # IMPORTANTE: Em produção, defina um valor fixo para evitar regeneração.
+    secret: ""
+  
+  # CORS Configuration
+  cors:
+    enabled: true
+    origins:
+      - "*"
+    allowCredentials: true
+  
+  # Logging
+  logLevel: INFO
+  
+  # Admin User (created on first startup)
+  admin:
+    email: admin@example.com
+    password: admin
+
+# Service Account
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# Network Policy
+networkPolicy:
+  enabled: false
+  ingress: []
+  egress: []
+
+# Pod Security Policy
+podSecurityPolicy:
+  enabled: false
+
+# Service Monitor (for Prometheus)
+serviceMonitor:
+  enabled: false
+  interval: 30s
+  scrapeTimeout: 10s
+  labels: {}
+
+# Tests
+tests:
+  enabled: true
