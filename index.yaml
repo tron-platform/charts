@@ -23,7 +23,7 @@ entries:
       category: Platform
     apiVersion: v2
     appVersion: latest
-    created: "2026-01-10T01:40:47.082963769Z"
+    created: "2026-01-10T01:47:12.083410487Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -32,7 +32,7 @@ entries:
     description: An Internal Developer Platform that simplifies application delivery
       on Kubernetes by providing a clean abstraction for workloads, networking, scaling,
       and exposure.
-    digest: cd2f8f2f634f74535cd364a8b95bc31d5647afab85b954de44634675317815fe
+    digest: 94731a33baf63c8e3b27b9509a82a399d3cc398f4dd71ccff2693a8592f4b9f7
     home: https://github.com/tron-platform/tron
     keywords:
     - kubernetes
@@ -77,7 +77,7 @@ entries:
       category: Platform
     apiVersion: v2
     appVersion: latest
-    created: "2026-01-10T01:40:47.087762084Z"
+    created: "2026-01-10T01:47:12.088107045Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -109,4 +109,4 @@ entries:
     urls:
     - https://tron-platform.github.io/charts/tron/tron-0.1.0.tgz
     version: 0.1.0
-generated: "2026-01-10T01:40:47.077837915Z"
+generated: "2026-01-10T01:47:12.078163151Z"
