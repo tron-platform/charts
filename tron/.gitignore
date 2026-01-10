@@ -16,3 +16,7 @@ charts/*.tgz
 # OS
 .DS_Store
 Thumbs.db
+
+# Chart packages (will be in gh-pages)
+*.tgz
+Chart.lock

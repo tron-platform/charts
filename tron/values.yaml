@@ -312,9 +312,10 @@ config:
   logLevel: INFO
   
   # Admin User (created on first startup)
+  # IMPORTANT: Change the default password in production!
   admin:
     email: admin@example.com
-    password: admin
+    password: "ChangeMe123!"  # Minimum 8 characters required
 
 # Service Account
 serviceAccount:

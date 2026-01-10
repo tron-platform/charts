@@ -104,9 +104,9 @@ spec:
                   key: ADMIN_EMAIL
             - name: ADMIN_PASSWORD
               valueFrom:
-                configMapKeyRef:
-                  name: {{ include "tron.fullname" . }}-config
-                  key: ADMIN_PASSWORD
+                secretKeyRef:
+                  name: {{ include "tron.fullname" . }}-admin
+                  key: password
             {{- with .Values.api.env }}
             {{- toYaml . | nindent 12 }}
             {{- end }}

@@ -89,7 +89,7 @@ helm uninstall tron
 | `postgresql.auth.password` | Database password | `""` (auto-generated) |
 | `postgresql.primary.persistence.size` | PostgreSQL volume size | `20Gi` |
 | `config.admin.email` | Default admin email | `admin@example.com` |
-| `config.admin.password` | Default admin password | `admin` |
+| `config.admin.password` | Default admin password | `ChangeMe123!` (⚠️ Change in production!) |
 
 ### Resources and Limits
 

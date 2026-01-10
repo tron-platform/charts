@@ -17,5 +17,4 @@ data:
   CORS_ORIGINS: {{ .Values.config.cors.origins | join "," | quote }}
   CORS_ALLOW_CREDENTIALS: {{ .Values.config.cors.allowCredentials | toString | quote }}
   ADMIN_EMAIL: {{ .Values.config.admin.email | quote }}
-  ADMIN_PASSWORD: {{ .Values.config.admin.password | quote }}
 {{- end }}

@@ -38,7 +38,8 @@
 
 2. Default administrator credentials:
    Email: {{ .Values.config.admin.email }}
-   Password: {{ .Values.config.admin.password }}
+   Password: (Set via values.yaml - default: ChangeMe123!)
+   ⚠️  IMPORTANT: Change the default password in production!
 
 3. API documentation is available at:
    {{- if .Values.api.ingress.enabled }}
