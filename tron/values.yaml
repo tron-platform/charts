@@ -1,8 +1,8 @@
 # Default values for tron
 # This is a YAML-formatted file.
 #
-# Ingress está habilitado por padrão. Para usar Gateway API, desabilite o Ingress
-# e habilite o Gateway API nas seções api.gateway e portal.gateway.
+# Ingress is enabled by default. To use Gateway API, disable Ingress
+# and enable Gateway API in the api.gateway and portal.gateway sections.
 
 global:
   imageRegistry: ""
