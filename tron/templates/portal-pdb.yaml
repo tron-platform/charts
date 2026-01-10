@@ -1,0 +1,18 @@
+{{- if and .Values.portal.enabled .Values.portal.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "tron.fullname" . }}-portal
+  labels:
+    {{- include "tron.portal.labels" . | nindent 4 }}
+spec:
+  {{- if .Values.portal.podDisruptionBudget.minAvailable }}
+  minAvailable: {{ .Values.portal.podDisruptionBudget.minAvailable }}
+  {{- end }}
+  {{- if .Values.portal.podDisruptionBudget.maxUnavailable }}
+  maxUnavailable: {{ .Values.portal.podDisruptionBudget.maxUnavailable }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "tron.portal.selectorLabels" . | nindent 6 }}
+{{- end }}
