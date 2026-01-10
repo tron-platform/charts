@@ -4,77 +4,18 @@ This Helm chart installs [Tron Platform](https://github.com/tron-platform/tron),
 
 ## Architecture
 
-```mermaid
-graph TB
-    subgraph "External Access"
-        Users[👥 Users]
-        Devs[👨‍💻 Developers]
-    end
+![Tron Platform Architecture](docs/architecture.svg)
 
-    subgraph "Kubernetes Cluster"
-        subgraph "Ingress / Gateway API"
-            Ingress[Ingress Controller<br/>or Gateway API]
-        end
+The architecture diagram above illustrates the complete Tron Platform deployment on Kubernetes, including:
 
-        subgraph "Tron Platform Namespace"
-            subgraph "Frontend"
-                Portal[Portal Service<br/>React App<br/>:3000]
-                PortalSvc[Portal Service<br/>ClusterIP]
-            end
-
-            subgraph "Backend"
-                API[API Service<br/>FastAPI<br/>:8000]
-                APISvc[API Service<br/>ClusterIP]
-            end
-
-            subgraph "Data Layer"
-                PostgreSQL[(PostgreSQL<br/>Database)]
-            end
-
-            subgraph "Configuration"
-                ConfigMap[ConfigMap]
-                Secrets[Secrets]
-            end
-
-            subgraph "Management"
-                HPA[HPA<br/>Autoscaling]
-                PDB[PDB<br/>High Availability]
-                NP[NetworkPolicy<br/>Security]
-            end
-        end
-
-        subgraph "Monitoring"
-            Prometheus[Prometheus<br/>ServiceMonitor]
-        end
-    end
-
-    Users -->|HTTPS| Ingress
-    Devs -->|HTTPS| Ingress
-    Ingress -->|/api| PortalSvc
-    Ingress -->|/portal| PortalSvc
-    PortalSvc --> Portal
-    Portal -->|API Calls| APISvc
-    APISvc --> API
-    API -->|Read/Write| PostgreSQL
-    API --> ConfigMap
-    API --> Secrets
-    HPA -.->|Scales| API
-    HPA -.->|Scales| Portal
-    PDB -.->|Protects| API
-    PDB -.->|Protects| Portal
-    NP -.->|Controls| API
-    NP -.->|Controls| Portal
-    Prometheus -.->|Metrics| API
-
-    style Portal fill:#4A90E2,stroke:#2E5C8A,color:#fff
-    style API fill:#50C878,stroke:#2E7D4E,color:#fff
-    style PostgreSQL fill:#336791,stroke:#1A3D5C,color:#fff
-    style Ingress fill:#FF6B6B,stroke:#C44D4D,color:#fff
-    style HPA fill:#FFA500,stroke:#CC8400,color:#fff
-    style PDB fill:#9B59B6,stroke:#6C3483,color:#fff
-    style NP fill:#E74C3C,stroke:#A93226,color:#fff
-    style Prometheus fill:#E67E22,stroke:#A04000,color:#fff
-```
+- **External Access**: Users and developers accessing the platform
+- **Ingress/Gateway API**: Traffic routing and TLS termination
+- **Frontend**: Portal service (React application)
+- **Backend**: API service (FastAPI)
+- **Data Layer**: PostgreSQL database with persistent storage
+- **Configuration**: ConfigMaps and Secrets for application configuration
+- **Management**: HPA (autoscaling), PDB (high availability), and NetworkPolicy (security)
+- **Monitoring**: Prometheus integration via ServiceMonitor
 
 ## Prerequisites
 
