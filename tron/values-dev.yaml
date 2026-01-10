@@ -1,0 +1,31 @@
+# Exemplo de valores para ambiente de desenvolvimento
+# Uso: helm install tron tron-platform/tron -f values-dev.yaml
+
+api:
+  replicaCount: 1
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  autoscaling:
+    enabled: false
+
+portal:
+  replicaCount: 1
+  resources:
+    limits:
+      cpu: 250m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  autoscaling:
+    enabled: false
+
+postgresql:
+  primary:
+    persistence:
+      size: 10Gi
