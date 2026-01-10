@@ -1,0 +1,112 @@
+apiVersion: v1
+entries:
+  tron:
+  - annotations:
+      artifacthub.io/category: platform
+      artifacthub.io/changes: |
+        - Initial release of Tron Platform Helm chart
+        - Support for API and Portal deployments
+        - PostgreSQL subchart integration
+        - Gateway API and Ingress support
+        - Horizontal Pod Autoscaler (HPA) support
+        - Pod Disruption Budget (PDB) support
+        - Network Policy support
+        - ServiceMonitor for Prometheus integration
+      artifacthub.io/images: |
+        - name: api
+          image: tron-platform/tron-api:latest
+        - name: portal
+          image: tron-platform/tron-portal:latest
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/operator: "false"
+      artifacthub.io/prerelease: "false"
+      category: Platform
+    apiVersion: v2
+    appVersion: latest
+    created: "2026-01-10T01:10:40.323895539Z"
+    dependencies:
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 12.1.2
+    description: An Internal Developer Platform that simplifies application delivery
+      on Kubernetes by providing a clean abstraction for workloads, networking, scaling,
+      and exposure.
+    digest: 0546ac66adaaf4b06c719d42d4873a648b56fcd761e22841b9658c37b5f33758
+    home: https://github.com/tron-platform/tron
+    keywords:
+    - kubernetes
+    - platform
+    - developer-platform
+    - paas
+    - internal-platform
+    - idp
+    - internal-developer-platform
+    - application-delivery
+    - gateway-api
+    - ingress
+    kubeVersion: '>=1.24.0'
+    maintainers:
+    - name: Tron Platform Team
+    name: tron
+    sources:
+    - https://github.com/tron-platform/tron
+    type: application
+    urls:
+    - https://tron-platform.github.io/charts/tron-0.1.0.tgz
+    version: 0.1.0
+  - annotations:
+      artifacthub.io/category: platform
+      artifacthub.io/changes: |
+        - Initial release of Tron Platform Helm chart
+        - Support for API and Portal deployments
+        - PostgreSQL subchart integration
+        - Gateway API and Ingress support
+        - Horizontal Pod Autoscaler (HPA) support
+        - Pod Disruption Budget (PDB) support
+        - Network Policy support
+        - ServiceMonitor for Prometheus integration
+      artifacthub.io/images: |
+        - name: api
+          image: tron-platform/tron-api:latest
+        - name: portal
+          image: tron-platform/tron-portal:latest
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/operator: "false"
+      artifacthub.io/prerelease: "false"
+      category: Platform
+    apiVersion: v2
+    appVersion: latest
+    created: "2026-01-10T01:10:40.328332024Z"
+    dependencies:
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 12.1.2
+    description: An Internal Developer Platform that simplifies application delivery
+      on Kubernetes by providing a clean abstraction for workloads, networking, scaling,
+      and exposure.
+    digest: 0546ac66adaaf4b06c719d42d4873a648b56fcd761e22841b9658c37b5f33758
+    home: https://github.com/tron-platform/tron
+    keywords:
+    - kubernetes
+    - platform
+    - developer-platform
+    - paas
+    - internal-platform
+    - idp
+    - internal-developer-platform
+    - application-delivery
+    - gateway-api
+    - ingress
+    kubeVersion: '>=1.24.0'
+    maintainers:
+    - name: Tron Platform Team
+    name: tron
+    sources:
+    - https://github.com/tron-platform/tron
+    type: application
+    urls:
+    - https://tron-platform.github.io/charts/tron/tron-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-01-10T01:10:40.318379837Z"
