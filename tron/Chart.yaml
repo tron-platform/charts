@@ -4,9 +4,9 @@ description: An Internal Developer Platform that simplifies application delivery
 type: application
 version: 0.1.0
 appVersion: "latest"
-home: https://github.com/tron-platform/tron
+home: https://github.com/grid-labs-tech/tron
 sources:
-  - https://github.com/tron-platform/tron
+  - https://github.com/grid-labs-tech/tron
 maintainers:
   - name: Tron Platform Team
     email: ""
@@ -38,9 +38,9 @@ annotations:
   # Uncomment and update once images are available in a container registry:
   # artifacthub.io/images: |
   #   - name: api
-  #     image: tron-platform/tron-api:latest
+  #     image: grid-labs-tech/tron-api:latest
   #   - name: portal
-  #     image: tron-platform/tron-portal:latest
+  #     image: grid-labs-tech/tron-portal:latest
   artifacthub.io/operator: "false"
   artifacthub.io/prerelease: "false"
 kubeVersion: ">=1.24.0"

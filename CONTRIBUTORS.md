@@ -16,7 +16,7 @@ We welcome contributions of all kinds! Whether you're fixing bugs, adding featur
    ```
 3. **Add the upstream remote**:
    ```bash
-   git remote add upstream https://github.com/tron-platform/charts.git
+   git remote add upstream https://github.com/grid-labs-tech/charts.git
    ```
 4. **Create a branch** for your changes:
    ```bash
@@ -169,7 +169,7 @@ To be added to this file, simply make a contribution that gets merged!
 
 - **GitHub Issues**: For bug reports and feature requests
 - **GitHub Discussions**: For questions and general discussion
-- **Main Project**: [tron-platform/tron](https://github.com/tron-platform/tron)
+- **Main Project**: [grid-labs-tech/tron](https://github.com/grid-labs-tech/tron)
 
 ## Code of Conduct
 
@@ -188,8 +188,8 @@ By contributing, you agree that your contributions will be licensed under the [A
 Thank you to all contributors who have helped improve the Tron Platform Helm Charts!
 
 <!-- Contributors list with avatars -->
-<a href="https://github.com/tron-platform/charts/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=tron-platform/charts" alt="Contributors" />
+<a href="https://github.com/grid-labs-tech/charts/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=grid-labs-tech/charts" alt="Contributors" />
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).

@@ -1,5 +1,5 @@
 # Exemplo de valores para ambiente de produção
-# Uso: helm install tron tron-platform/tron -f values-production.yaml
+# Uso: helm install tron grid-labs-tech/tron -f values-production.yaml
 
 api:
   replicaCount: 3

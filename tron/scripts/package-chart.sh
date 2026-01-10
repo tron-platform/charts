@@ -9,7 +9,7 @@ cd "$CHART_DIR"
 
 CHART_NAME="tron"
 CHART_VERSION=$(grep '^version:' Chart.yaml | awk '{print $2}')
-REPO_URL="${1:-https://tron-platform.github.io/charts}"
+REPO_URL="${1:-https://grid-labs-tech.github.io/charts}"
 
 echo "📦 Packaging Helm chart..."
 echo "Chart: ${CHART_NAME}"

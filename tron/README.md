@@ -1,9 +1,9 @@
 # Tron Platform Helm Chart
 
-![Release Helm Chart](https://github.com/tron-platform/charts/workflows/Release%20Helm%20Chart/badge.svg)
-[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/tron-platform)](https://artifacthub.io/packages/search?repo=tron-platform)
+![Release Helm Chart](https://github.com/grid-labs-tech/charts/workflows/Release%20Helm%20Chart/badge.svg)
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/grid-labs-tech)](https://artifacthub.io/packages/search?repo=grid-labs-tech)
 
-This Helm chart installs [Tron Platform](https://github.com/tron-platform/tron), an Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
+This Helm chart installs [Tron Platform](https://github.com/grid-labs-tech/tron), an Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
 
 ## Architecture
 
@@ -30,32 +30,32 @@ The architecture diagram above illustrates the complete Tron Platform deployment
 
 ### Via Artifact Hub
 
-This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/tron-platform/tron):
+This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/grid-labs-tech/tron):
 
 ```bash
-helm repo add tron-platform https://tron-platform.github.io/charts
+helm repo add grid-labs-tech https://grid-labs-tech.github.io/charts
 helm repo update
-helm install tron tron-platform/tron
+helm install tron grid-labs-tech/tron
 ```
 
 ### Basic Installation
 
 ```bash
-helm repo add tron-platform https://tron-platform.github.io/charts
+helm repo add grid-labs-tech https://grid-labs-tech.github.io/charts
 helm repo update
-helm install tron tron-platform/tron
+helm install tron grid-labs-tech/tron
 ```
 
 ### Installation with Custom Values
 
 ```bash
-helm install tron tron-platform/tron -f my-values.yaml
+helm install tron grid-labs-tech/tron -f my-values.yaml
 ```
 
 ### Installation in a Specific Namespace
 
 ```bash
-helm install tron tron-platform/tron --namespace tron --create-namespace
+helm install tron grid-labs-tech/tron --namespace tron --create-namespace
 ```
 
 ## Uninstallation
@@ -72,7 +72,7 @@ helm uninstall tron
 |-----------|-----------|--------|
 | `api.enabled` | Enable API deployment | `true` |
 | `api.replicaCount` | Number of API replicas | `2` |
-| `api.image.repository` | API image repository | `tron-platform/tron-api` |
+| `api.image.repository` | API image repository | `grid-labs-tech/tron-api` |
 | `api.image.tag` | API image tag | `latest` |
 | `api.service.type` | API service type | `ClusterIP` |
 | `api.service.port` | API service port | `8000` |
@@ -80,7 +80,7 @@ helm uninstall tron
 | `api.gateway.enabled` | Enable Gateway API for API | `false` |
 | `portal.enabled` | Enable Portal deployment | `true` |
 | `portal.replicaCount` | Number of Portal replicas | `2` |
-| `portal.image.repository` | Portal image repository | `tron-platform/tron-portal` |
+| `portal.image.repository` | Portal image repository | `grid-labs-tech/tron-portal` |
 | `portal.image.tag` | Portal image tag | `latest` |
 | `portal.service.type` | Portal service type | `ClusterIP` |
 | `portal.service.port` | Portal service port | `3000` |
@@ -474,7 +474,7 @@ helm test tron
 
 ## Artifact Hub
 
-This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/tron-platform/tron).
+This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/grid-labs-tech/tron).
 
 ### Chart Features
 
@@ -491,9 +491,9 @@ This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/t
 ## Support
 
 For questions, issues, or contributions, visit:
-- [GitHub Repository](https://github.com/tron-platform/tron)
-- [Documentation](https://github.com/tron-platform/tron#readme)
-- [Artifact Hub](https://artifacthub.io/packages/helm/tron-platform/tron)
+- [GitHub Repository](https://github.com/grid-labs-tech/tron)
+- [Documentation](https://github.com/grid-labs-tech/tron#readme)
+- [Artifact Hub](https://artifacthub.io/packages/helm/grid-labs-tech/tron)
 
 ## License
 

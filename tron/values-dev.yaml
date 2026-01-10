@@ -1,5 +1,5 @@
 # Exemplo de valores para ambiente de desenvolvimento
-# Uso: helm install tron tron-platform/tron -f values-dev.yaml
+# Uso: helm install tron grid-labs-tech/tron -f values-dev.yaml
 
 api:
   replicaCount: 1

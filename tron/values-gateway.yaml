@@ -1,5 +1,5 @@
 # Exemplo de valores usando Gateway API ao invés de Ingress
-# Uso: helm install tron tron-platform/tron -f values-gateway.yaml
+# Uso: helm install tron grid-labs-tech/tron -f values-gateway.yaml
 
 api:
   ingress:

@@ -14,7 +14,7 @@ api:
   enabled: true
   image:
     registry: ""
-    repository: tron-platform/tron-api
+    repository: grid-labs-tech/tron-api
     tag: "latest"
     pullPolicy: IfNotPresent
   
@@ -130,7 +130,7 @@ portal:
   enabled: true
   image:
     registry: ""
-    repository: tron-platform/tron-portal
+    repository: grid-labs-tech/tron-portal
     tag: "latest"
     pullPolicy: IfNotPresent
   
