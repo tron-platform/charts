@@ -1,5 +1,7 @@
 # Tron Platform Helm Chart
 
+![Release Helm Chart](https://github.com/tron-platform/charts/workflows/Release%20Helm%20Chart/badge.svg)
+
 This Helm chart installs [Tron Platform](https://github.com/tron-platform/tron), an Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
 
 ## Architecture
