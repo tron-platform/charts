@@ -1,6 +1,7 @@
 # Tron Platform Helm Charts
 
 [![Release Helm Chart](https://github.com/tron-platform/charts/workflows/Release%20Helm%20Chart/badge.svg)](https://github.com/tron-platform/charts/actions)
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/tron-platform)](https://artifacthub.io/packages/search?repo=tron-platform)
 
 This repository contains Helm charts for the [Tron Platform](https://github.com/tron-platform/tron) ecosystem.
 

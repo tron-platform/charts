@@ -1,6 +1,7 @@
 # Tron Platform Helm Chart
 
 ![Release Helm Chart](https://github.com/tron-platform/charts/workflows/Release%20Helm%20Chart/badge.svg)
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/tron-platform)](https://artifacthub.io/packages/search?repo=tron-platform)
 
 This Helm chart installs [Tron Platform](https://github.com/tron-platform/tron), an Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
 
@@ -32,7 +33,7 @@ The architecture diagram above illustrates the complete Tron Platform deployment
 This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/tron-platform/tron):
 
 ```bash
-helm repo add tron-platform https://charts.tron-platform.io
+helm repo add tron-platform https://tron-platform.github.io/charts
 helm repo update
 helm install tron tron-platform/tron
 ```
@@ -40,7 +41,7 @@ helm install tron tron-platform/tron
 ### Basic Installation
 
 ```bash
-helm repo add tron-platform https://charts.tron-platform.io
+helm repo add tron-platform https://tron-platform.github.io/charts
 helm repo update
 helm install tron tron-platform/tron
 ```
