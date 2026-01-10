@@ -22,9 +22,9 @@ keywords:
   - gateway-api
   - ingress
 annotations:
-  category: Platform
+  category: Integration & Delivery
   # Artifact Hub annotations
-  artifacthub.io/category: platform
+  artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
     - Initial release of Tron Platform Helm chart
     - Support for API and Portal deployments
