@@ -22,7 +22,6 @@ keywords:
   - gateway-api
   - ingress
 annotations:
-  category: Integration & Delivery
   # Artifact Hub annotations
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
@@ -35,11 +34,13 @@ annotations:
     - Network Policy support
     - ServiceMonitor for Prometheus integration
   artifacthub.io/license: Apache-2.0
-  artifacthub.io/images: |
-    - name: api
-      image: tron-platform/tron-api:latest
-    - name: portal
-      image: tron-platform/tron-portal:latest
+  # artifacthub.io/images: Temporarily removed until container images are built and published
+  # Uncomment and update once images are available in a container registry:
+  # artifacthub.io/images: |
+  #   - name: api
+  #     image: tron-platform/tron-api:latest
+  #   - name: portal
+  #     image: tron-platform/tron-portal:latest
   artifacthub.io/operator: "false"
   artifacthub.io/prerelease: "false"
 kubeVersion: ">=1.24.0"
