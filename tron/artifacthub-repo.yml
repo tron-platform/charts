@@ -1,0 +1,27 @@
+# Artifact Hub repository configuration
+# This file is used to configure how the chart appears in Artifact Hub
+# For more information: https://artifacthub.io/docs/topics/repositories/
+
+# Repository information
+repositoryID: tron-platform
+organizationName: tron-platform
+displayName: Tron Platform
+url: https://github.com/tron-platform/tron
+
+# Chart information
+name: tron
+displayName: Tron Platform
+description: An Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
+homeURL: https://github.com/tron-platform/tron
+logoImageID: ""
+keywords:
+  - kubernetes
+  - platform
+  - developer-platform
+  - paas
+  - internal-platform
+  - idp
+  - internal-developer-platform
+  - application-delivery
+  - gateway-api
+  - ingress
