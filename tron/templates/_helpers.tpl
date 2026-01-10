@@ -110,10 +110,11 @@ API image
 */}}
 {{- define "tron.api.image" -}}
 {{- $registry := .Values.global.imageRegistry | default .Values.api.image.registry -}}
+{{- $tag := .Values.api.image.tag | default "latest" -}}
 {{- if $registry }}
-{{- printf "%s/%s:%s" $registry .Values.api.image.repository (.Values.api.image.tag | default .Chart.AppVersion) }}
+{{- printf "%s/%s:%s" $registry .Values.api.image.repository $tag }}
 {{- else }}
-{{- printf "%s:%s" .Values.api.image.repository (.Values.api.image.tag | default .Chart.AppVersion) }}
+{{- printf "%s:%s" .Values.api.image.repository $tag }}
 {{- end }}
 {{- end }}
 
@@ -122,10 +123,11 @@ Portal image
 */}}
 {{- define "tron.portal.image" -}}
 {{- $registry := .Values.global.imageRegistry | default .Values.portal.image.registry -}}
+{{- $tag := .Values.portal.image.tag | default "latest" -}}
 {{- if $registry }}
-{{- printf "%s/%s:%s" $registry .Values.portal.image.repository (.Values.portal.image.tag | default .Chart.AppVersion) }}
+{{- printf "%s/%s:%s" $registry .Values.portal.image.repository $tag }}
 {{- else }}
-{{- printf "%s:%s" .Values.portal.image.repository (.Values.portal.image.tag | default .Chart.AppVersion) }}
+{{- printf "%s:%s" .Values.portal.image.repository $tag }}
 {{- end }}
 {{- end }}
 
