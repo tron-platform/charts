@@ -1,0 +1,21 @@
+{{- if .Values.api.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "tron.fullname" . }}-config
+  labels:
+    {{- include "tron.labels" . | nindent 4 }}
+data:
+  API_URL: {{ .Values.config.apiUrl | quote }}
+  PORTAL_URL: {{ .Values.config.portalUrl | quote }}
+  DATABASE_HOST: {{ include "tron.database.host" . | quote }}
+  DATABASE_PORT: {{ include "tron.database.port" . | quote }}
+  DATABASE_NAME: {{ include "tron.database.name" . | quote }}
+  DATABASE_USER: {{ include "tron.database.user" . | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  CORS_ENABLED: {{ .Values.config.cors.enabled | toString | quote }}
+  CORS_ORIGINS: {{ .Values.config.cors.origins | join "," | quote }}
+  CORS_ALLOW_CREDENTIALS: {{ .Values.config.cors.allowCredentials | toString | quote }}
+  ADMIN_EMAIL: {{ .Values.config.admin.email | quote }}
+  ADMIN_PASSWORD: {{ .Values.config.admin.password | quote }}
+{{- end }}
