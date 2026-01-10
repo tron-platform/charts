@@ -2,7 +2,7 @@
 
 {{- if .Values.api.ingress.enabled }}
 {{- range $host := .Values.api.ingress.hosts }}
-  http{{ if $.Values.api.ingress.tls }}s{{ end }}://{{ $host.host }}{{ $host.paths.0.path }}
+  http{{ if $.Values.api.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}
 {{- end }}
 {{- else if contains "NodePort" .Values.api.service.type }}
   export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "tron.fullname" . }}-api)
@@ -20,7 +20,7 @@
 
 {{- if .Values.portal.ingress.enabled }}
 {{- range $host := .Values.portal.ingress.hosts }}
-  Portal: http{{ if $.Values.portal.ingress.tls }}s{{ end }}://{{ $host.host }}{{ $host.paths.0.path }}
+  Portal: http{{ if $.Values.portal.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}
 {{- end }}
 {{- else if contains "NodePort" .Values.portal.service.type }}
   export PORTAL_NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "tron.fullname" . }}-portal)
@@ -44,7 +44,7 @@
 3. API documentation is available at:
    {{- if .Values.api.ingress.enabled }}
    {{- range $host := .Values.api.ingress.hosts }}
-   http{{ if $.Values.api.ingress.tls }}s{{ end }}://{{ $host.host }}{{ $host.paths.0.path }}/docs
+   http{{ if $.Values.api.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}/docs
    {{- end }}
    {{- else }}
    Run port-forward and access http://127.0.0.1:{{ .Values.api.service.port }}/docs
