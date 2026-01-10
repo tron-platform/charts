@@ -1,6 +1,5 @@
 # Tron Platform Helm Charts
 
-[![Release Helm Chart](https://github.com/tron-platform/charts/workflows/Release%20Helm%20Chart/badge.svg)](https://github.com/tron-platform/charts/actions)
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/tron-platform)](https://artifacthub.io/packages/search?repo=tron-platform)
 
 This repository contains Helm charts for the [Tron Platform](https://github.com/tron-platform/tron) ecosystem.
@@ -70,7 +69,20 @@ All charts are also available on [Artifact Hub](https://artifacthub.io):
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please see the [contributing guidelines](https://github.com/tron-platform/tron/blob/main/CONTRIBUTING.md) for more information.
+Contributions are welcome! Please see our [Contributors Guide](CONTRIBUTORS.md) for detailed information on how to contribute to this Helm charts repository.
+
+For the main Tron Platform project, see the [contributing guidelines](https://github.com/tron-platform/tron/blob/main/CONTRIBUTING.md).
+
+## 👥 Contributors
+
+Thank you to all contributors who have helped improve the Tron Platform Helm Charts!
+
+<!-- Contributors list with avatars -->
+<a href="https://github.com/tron-platform/charts/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=tron-platform/charts" alt="Contributors" />
+</a>
+
+Made with [contrib.rocks](https://contrib.rocks).
 
 ## 📄 License
 
