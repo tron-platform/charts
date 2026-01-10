@@ -1,0 +1,76 @@
+{{- if .Values.portal.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "tron.fullname" . }}-portal
+  labels:
+    {{- include "tron.portal.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.portal.autoscaling.enabled }}
+  replicas: {{ .Values.portal.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "tron.portal.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        {{- with .Values.portal.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "tron.portal.selectorLabels" . | nindent 8 }}
+        {{- with .Values.portal.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "tron.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.portal.securityContext | nindent 8 }}
+      containers:
+        - name: portal
+          image: {{ include "tron.portal.image" . }}
+          imagePullPolicy: {{ .Values.portal.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.portal.service.targetPort }}
+              protocol: TCP
+          env:
+            - name: REACT_APP_API_URL
+              value: {{ .Values.config.apiUrl | quote }}
+            {{- with .Values.portal.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- with .Values.portal.envFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          livenessProbe:
+            {{- toYaml .Values.portal.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.portal.readinessProbe | nindent 12 }}
+          {{- if .Values.portal.startupProbe }}
+          startupProbe:
+            {{- toYaml .Values.portal.startupProbe | nindent 12 }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.portal.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.portal.containerSecurityContext | nindent 12 }}
+      {{- with .Values.portal.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.portal.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.portal.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}
