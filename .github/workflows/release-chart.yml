@@ -28,11 +28,6 @@ jobs:
         with:
           version: 'latest'
       
-      - name: Configure Git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      
       - name: Update chart dependencies
         working-directory: ./tron
         run: |
@@ -51,33 +46,34 @@ jobs:
           CHART_NAME=$(grep '^name:' Chart.yaml | awk '{print $2}')
           echo "CHART_FILE=${CHART_NAME}-${CHART_VERSION}.tgz" >> $GITHUB_ENV
       
-      - name: Checkout gh-pages branch
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: gh-pages
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create or checkout gh-pages branch
+        run: |
+          if git ls-remote --heads origin gh-pages | grep -q gh-pages; then
+            echo "Branch gh-pages exists, checking out..."
+            git fetch origin gh-pages
+            git checkout gh-pages
+          else
+            echo "Branch gh-pages does not exist, creating..."
+            git checkout --orphan gh-pages
+            git rm -rf . || true
+          fi
       
       - name: Copy chart package
         run: |
-          cp tron/${{ env.CHART_FILE }} gh-pages/
+          cp tron/${{ env.CHART_FILE }} .
       
       - name: Generate repository index
-        working-directory: ./gh-pages
         run: |
-          helm repo index . --url https://tron-platform.github.io/charts --merge index.yaml
+          if [ -f index.yaml ]; then
+            helm repo index . --url https://tron-platform.github.io/charts --merge index.yaml
+          else
+            helm repo index . --url https://tron-platform.github.io/charts
+          fi
       
       - name: Commit and push to gh-pages
-        working-directory: ./gh-pages
         run: |
           git add .
-          git diff --staged --quiet || git commit -m "Release chart version ${{ env.CHART_VERSION }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --staged --quiet || git commit -m "Release chart version ${{ env.CHART_VERSION }} [skip ci]"
           git push origin gh-pages
-      
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: gh-pages
