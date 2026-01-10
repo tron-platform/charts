@@ -45,35 +45,60 @@ jobs:
           CHART_VERSION=$(grep '^version:' Chart.yaml | awk '{print $2}')
           CHART_NAME=$(grep '^name:' Chart.yaml | awk '{print $2}')
           echo "CHART_FILE=${CHART_NAME}-${CHART_VERSION}.tgz" >> $GITHUB_ENV
+          echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
       
-      - name: Create or checkout gh-pages branch
+      - name: Check if gh-pages exists
+        id: check-branch
         run: |
           if git ls-remote --heads origin gh-pages | grep -q gh-pages; then
-            echo "Branch gh-pages exists, checking out..."
-            git fetch origin gh-pages
-            git checkout gh-pages
+            echo "exists=true" >> $GITHUB_OUTPUT
           else
-            echo "Branch gh-pages does not exist, creating..."
-            git checkout --orphan gh-pages
-            git rm -rf . || true
+            echo "exists=false" >> $GITHUB_OUTPUT
           fi
       
-      - name: Copy chart package
-        run: |
-          cp tron/${{ env.CHART_FILE }} .
+      - name: Checkout gh-pages branch
+        if: steps.check-branch.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+          token: ${{ secrets.GITHUB_TOKEN }}
       
-      - name: Generate repository index
+      - name: Create gh-pages directory
+        if: steps.check-branch.outputs.exists == 'false'
         run: |
+          mkdir -p gh-pages
+          cd gh-pages
+          git init
+          git checkout -b gh-pages
+      
+      - name: Prepare gh-pages content
+        run: |
+          # Copy chart package
+          cp tron/${{ env.CHART_FILE }} gh-pages/
+          
+          # Generate or update index
+          cd gh-pages
           if [ -f index.yaml ]; then
             helm repo index . --url https://tron-platform.github.io/charts --merge index.yaml
           else
             helm repo index . --url https://tron-platform.github.io/charts
           fi
+          ls -la
+          echo "Files in gh-pages:"
+          find . -type f
       
       - name: Commit and push to gh-pages
+        working-directory: ./gh-pages
         run: |
-          git add .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --staged --quiet || git commit -m "Release chart version ${{ env.CHART_VERSION }} [skip ci]"
-          git push origin gh-pages
+          git remote add origin https://github.com/${{ github.repository }}.git || true
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git add .
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Release chart version ${{ env.CHART_VERSION }} [skip ci]"
+            git push origin gh-pages --force
+          fi
