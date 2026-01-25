@@ -9,26 +9,21 @@ global:
   imageRegistry: ""
   imagePullSecrets: []
   storageClass: ""
-
 # API Configuration
 api:
   enabled: true
   image:
     registry: "ghcr.io"
     repository: grid-labs-tech/tron-api
-    tag: "0.5.0"
+    tag: "0.6.6"
     pullPolicy: IfNotPresent
-  
   replicaCount: 2
-  
   service:
     type: ClusterIP
     port: 8000
     targetPort: 8000
-  
   # API is internal-only (accessed via cluster Service by the Portal)
   # No external exposure options available
-  
   resources:
     limits:
       cpu: 1000m
@@ -36,39 +31,32 @@ api:
     requests:
       cpu: 500m
       memory: 512Mi
-  
   autoscaling:
     enabled: true
     minReplicas: 2
     maxReplicas: 10
     targetCPUUtilizationPercentage: 80
     targetMemoryUtilizationPercentage: 80
-  
   podDisruptionBudget:
     enabled: true
     minAvailable: 1
-  
   nodeSelector: {}
   tolerations: []
   affinity: {}
-  
   podAnnotations: {}
   podLabels: {}
-  
   securityContext:
     runAsNonRoot: true
     runAsUser: 1000
     fsGroup: 1000
     seccompProfile:
       type: RuntimeDefault
-  
   containerSecurityContext:
     allowPrivilegeEscalation: false
     readOnlyRootFilesystem: false
     capabilities:
       drop:
         - ALL
-  
   livenessProbe:
     httpGet:
       path: /health
@@ -77,7 +65,6 @@ api:
     periodSeconds: 10
     timeoutSeconds: 5
     failureThreshold: 3
-  
   readinessProbe:
     httpGet:
       path: /health
@@ -86,7 +73,6 @@ api:
     periodSeconds: 5
     timeoutSeconds: 3
     failureThreshold: 3
-  
   startupProbe:
     httpGet:
       path: /health
@@ -95,29 +81,23 @@ api:
     periodSeconds: 5
     timeoutSeconds: 3
     failureThreshold: 30
-  
   env: []
   envFrom: []
-  
   extraVolumes: []
   extraVolumeMounts: []
-
 # Portal Configuration
 portal:
   enabled: true
   image:
     registry: "ghcr.io"
     repository: grid-labs-tech/tron-portal
-    tag: "0.5.0"
+    tag: "0.6.6"
     pullPolicy: IfNotPresent
-  
   replicaCount: 2
-  
   service:
     type: ClusterIP
     port: 3000
     targetPort: 3000
-  
   # Ingress Configuration (alternative to Gateway API)
   ingress:
     enabled: false
@@ -129,7 +109,6 @@ portal:
           - path: /
             pathType: Prefix
     tls: []
-  
   # Gateway API Configuration (default for Portal)
   gateway:
     enabled: true
@@ -145,7 +124,6 @@ portal:
       enabled: false
       mode: Terminate
       certificateRefs: []
-  
   resources:
     limits:
       cpu: 500m
@@ -153,39 +131,32 @@ portal:
     requests:
       cpu: 250m
       memory: 256Mi
-  
   autoscaling:
     enabled: true
     minReplicas: 2
     maxReplicas: 10
     targetCPUUtilizationPercentage: 80
     targetMemoryUtilizationPercentage: 80
-  
   podDisruptionBudget:
     enabled: true
     minAvailable: 1
-  
   nodeSelector: {}
   tolerations: []
   affinity: {}
-  
   podAnnotations: {}
   podLabels: {}
-  
   securityContext:
     runAsNonRoot: true
     runAsUser: 1000
     fsGroup: 1000
     seccompProfile:
       type: RuntimeDefault
-  
   containerSecurityContext:
     allowPrivilegeEscalation: false
     readOnlyRootFilesystem: false
     capabilities:
       drop:
         - ALL
-  
   livenessProbe:
     httpGet:
       path: /
@@ -194,7 +165,6 @@ portal:
     periodSeconds: 10
     timeoutSeconds: 5
     failureThreshold: 3
-  
   readinessProbe:
     httpGet:
       path: /
@@ -203,7 +173,6 @@ portal:
     periodSeconds: 5
     timeoutSeconds: 3
     failureThreshold: 3
-  
   startupProbe:
     httpGet:
       path: /
@@ -212,10 +181,8 @@ portal:
     periodSeconds: 5
     timeoutSeconds: 3
     failureThreshold: 30
-  
   env: []
   envFrom: []
-
 # Database Configuration
 postgresql:
   enabled: true
@@ -238,7 +205,6 @@ postgresql:
         memory: 512Mi
   metrics:
     enabled: true
-
 # External Database Configuration (if not using included PostgreSQL)
 externalDatabase:
   enabled: false
@@ -250,14 +216,12 @@ externalDatabase:
   existingSecret: ""
   secretKeys:
     passwordKey: password
-
 # Application Configuration
 config:
   # Internal URLs are auto-generated based on release name
   # Override only if using external services
-  apiUrl: ""   # Leave empty to auto-generate: http://<release>-api:<port>
+  apiUrl: "" # Leave empty to auto-generate: http://<release>-api:<port>
   portalUrl: "" # Leave empty to auto-generate: http://<release>-portal:<port>
-  
   # Database Configuration
   database:
     host: ""
@@ -265,7 +229,6 @@ config:
     name: tron
     user: tron
     password: ""
-  
   # JWT Configuration
   jwt:
     # Secret para assinar tokens JWT. Se vazio, será gerado automaticamente.
@@ -273,52 +236,43 @@ config:
     secret: ""
     algorithm: HS256
     accessTokenExpireMinutes: 30
-  
   # API Token Configuration
   apiToken:
     # Secret para gerar API tokens. Se vazio, será gerado automaticamente.
     # IMPORTANTE: Em produção, defina um valor fixo para evitar regeneração.
     secret: ""
-  
   # CORS Configuration
   cors:
     enabled: true
     origins:
       - "*"
     allowCredentials: true
-  
   # Logging
   logLevel: INFO
-  
   # Admin User (created on first startup)
   # IMPORTANT: Change the default password in production!
   admin:
     email: admin@example.com
-    password: "ChangeMe123!"  # Minimum 8 characters required
-
+    password: "ChangeMe123!" # Minimum 8 characters required
 # Service Account
 serviceAccount:
   create: true
   annotations: {}
   name: ""
-
 # Network Policy
 networkPolicy:
   enabled: false
   ingress: []
   egress: []
-
 # Pod Security Policy
 podSecurityPolicy:
   enabled: false
-
 # Service Monitor (for Prometheus)
 serviceMonitor:
   enabled: false
   interval: 30s
   scrapeTimeout: 10s
   labels: {}
-
 # Tests
 tests:
   enabled: true

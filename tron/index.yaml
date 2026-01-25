@@ -1,0 +1,91 @@
+apiVersion: v1
+entries:
+  postgresql:
+  - annotations:
+      category: Database
+    apiVersion: v2
+    appVersion: 15.1.0
+    created: "2026-01-25T22:15:40.397164496Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 2.x.x
+    description: PostgreSQL (Postgres) is an open source object-relational database
+      known for reliability and data integrity. ACID-compliant, it supports foreign
+      keys, joins, views, triggers and stored procedures.
+    digest: 6706df44c06603a6e43d8ff250e5587e2d9223518259825d73ba4f98b1ef0ea7
+    home: https://github.com/bitnami/charts/tree/main/bitnami/postgresql
+    icon: https://bitnami.com/assets/stacks/postgresql/img/postgresql-stack-220x234.png
+    keywords:
+    - postgresql
+    - postgres
+    - database
+    - sql
+    - replication
+    - cluster
+    maintainers:
+    - name: Bitnami
+      url: https://github.com/bitnami/charts
+    name: postgresql
+    sources:
+    - https://github.com/bitnami/containers/tree/main/bitnami/postgresql
+    - https://www.postgresql.org/
+    urls:
+    - https://grid-labs-tech.github.io/charts/charts/postgresql-12.1.2.tgz
+    version: 12.1.2
+  tron:
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
+        - kind: added
+          description: Setup wizard for initial system configuration
+        - kind: added
+          description: SKIP_SETUP environment variable for automated deployments
+        - kind: fixed
+          description: ArtifactHub category annotation (integration-delivery)
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/images: |
+        - name: api
+          image: ghcr.io/grid-labs-tech/tron-api:0.6.0
+        - name: portal
+          image: ghcr.io/grid-labs-tech/tron-portal:0.6.0
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/operator: "false"
+      artifacthub.io/prerelease: "false"
+    apiVersion: v2
+    appVersion: 0.6.6
+    created: "2026-01-25T22:15:40.393064393Z"
+    dependencies:
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 12.1.2
+    description: An Internal Developer Platform that simplifies application delivery
+      on Kubernetes by providing a clean abstraction for workloads, networking, scaling,
+      and exposure.
+    digest: 837739a0cd68492e8e89487de91b48e6311bdc7bf00e92ba5ab119aca2ae64d9
+    home: https://github.com/grid-labs-tech/tron
+    keywords:
+    - kubernetes
+    - platform
+    - developer-platform
+    - paas
+    - internal-platform
+    - idp
+    - internal-developer-platform
+    - application-delivery
+    - gateway-api
+    - ingress
+    kubeVersion: '>=1.24.0'
+    maintainers:
+    - name: Tron Platform Team
+    name: tron
+    sources:
+    - https://github.com/grid-labs-tech/tron
+    type: application
+    urls:
+    - https://grid-labs-tech.github.io/charts/tron-0.6.6.tgz
+    version: 0.6.6
+generated: "2026-01-25T22:15:40.387469609Z"

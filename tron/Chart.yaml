@@ -2,8 +2,8 @@ apiVersion: v2
 name: tron
 description: An Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
 type: application
-version: 0.4.0
-appVersion: "0.6.0"
+version: 0.6.6
+appVersion: "0.6.6"
 home: https://github.com/grid-labs-tech/tron
 sources:
   - https://github.com/grid-labs-tech/tron
