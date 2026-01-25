@@ -74,10 +74,8 @@ helm uninstall tron
 | `api.replicaCount` | Number of API replicas | `2` |
 | `api.image.repository` | API image repository | `grid-labs-tech/tron-api` |
 | `api.image.tag` | API image tag | `latest` |
-| `api.service.type` | API service type | `ClusterIP` |
+| `api.service.type` | API service type (internal only) | `ClusterIP` |
 | `api.service.port` | API service port | `8000` |
-| `api.ingress.enabled` | Enable Ingress for API (internal by default) | `false` |
-| `api.gateway.enabled` | Enable Gateway API for API (internal by default) | `false` |
 | `portal.enabled` | Enable Portal deployment | `true` |
 | `portal.replicaCount` | Number of Portal replicas | `2` |
 | `portal.image.repository` | Portal image repository | `grid-labs-tech/tron-portal` |

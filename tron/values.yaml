@@ -26,36 +26,8 @@ api:
     port: 8000
     targetPort: 8000
   
-  # API is internal-only by default (accessed via cluster Service)
-  # Enable ingress or gateway only if you need external API access
-  
-  # Ingress Configuration (disabled by default)
-  ingress:
-    enabled: false
-    className: ""
-    annotations: {}
-    hosts:
-      - host: tron-api.local
-        paths:
-          - path: /
-            pathType: Prefix
-    tls: []
-  
-  # Gateway API Configuration (disabled by default)
-  gateway:
-    enabled: false
-    gatewayRef:
-      name: ""
-      namespace: ""
-    hostnames:
-      - tron-api.local
-    rules:
-      - path: /
-        pathType: PathPrefix
-    tls:
-      enabled: false
-      mode: Terminate
-      certificateRefs: []
+  # API is internal-only (accessed via cluster Service by the Portal)
+  # No external exposure options available
   
   resources:
     limits:
