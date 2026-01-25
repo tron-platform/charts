@@ -4,11 +4,11 @@
 ================================
  Portal Access
 ================================
-{{- if .Values.portal.gatewayApi.enabled }}
+{{- if and .Values.portal.gateway .Values.portal.gateway.enabled }}
   Portal is exposed via Gateway API HTTPRoute.
   Get the Gateway address:
-    kubectl get gateway -n {{ .Values.portal.gatewayApi.gatewayNamespace | default .Release.Namespace }} {{ .Values.portal.gatewayApi.gatewayName | default "tron-gateway" }}
-{{- else if .Values.portal.ingress.enabled }}
+    kubectl get gateway -n {{ .Release.Namespace }}
+{{- else if and .Values.portal.ingress .Values.portal.ingress.enabled }}
 {{- range $host := .Values.portal.ingress.hosts }}
   Portal: http{{ if $.Values.portal.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}
 {{- end }}
