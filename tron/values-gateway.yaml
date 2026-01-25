@@ -1,14 +1,13 @@
-# Exemplo de valores usando Gateway API ao invés de Ingress
-# Uso: helm install tron grid-labs-tech/tron -f values-gateway.yaml
+# Example values for Gateway API with TLS enabled
+# Gateway API is enabled by default, this file shows a production-ready configuration
+# Usage: helm install tron grid-labs-tech/tron -f values-gateway.yaml
 
 api:
-  ingress:
-    enabled: false  # Desabilita Ingress
   gateway:
     enabled: true
     gatewayRef:
-      name: my-gateway
-      namespace: default
+      name: my-gateway        # Name of your Gateway resource
+      namespace: default      # Namespace where Gateway is deployed
     hostnames:
       - api.tron.example.com
     rules:
@@ -22,13 +21,11 @@ api:
           kind: Secret
 
 portal:
-  ingress:
-    enabled: false  # Desabilita Ingress
   gateway:
     enabled: true
     gatewayRef:
-      name: my-gateway
-      namespace: default
+      name: my-gateway        # Name of your Gateway resource
+      namespace: default      # Namespace where Gateway is deployed
     hostnames:
       - portal.tron.example.com
     rules:

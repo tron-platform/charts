@@ -1,0 +1,40 @@
+# Example values using Ingress Controller instead of Gateway API
+# Usage: helm install tron grid-labs-tech/tron -f values-ingress.yaml
+
+api:
+  gateway:
+    enabled: false  # Disable Gateway API
+  ingress:
+    enabled: true
+    className: nginx  # Change to your ingress class (nginx, traefik, etc.)
+    annotations:
+      # nginx.ingress.kubernetes.io/rewrite-target: /
+      # cert-manager.io/cluster-issuer: letsencrypt-prod
+    hosts:
+      - host: api.tron.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - hosts:
+          - api.tron.example.com
+        secretName: tron-api-tls
+
+portal:
+  gateway:
+    enabled: false  # Disable Gateway API
+  ingress:
+    enabled: true
+    className: nginx  # Change to your ingress class (nginx, traefik, etc.)
+    annotations:
+      # nginx.ingress.kubernetes.io/rewrite-target: /
+      # cert-manager.io/cluster-issuer: letsencrypt-prod
+    hosts:
+      - host: portal.tron.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - hosts:
+          - portal.tron.example.com
+        secretName: tron-portal-tls

@@ -1,8 +1,9 @@
 # Default values for tron
 # This is a YAML-formatted file.
 #
-# Ingress is enabled by default. To use Gateway API, disable Ingress
-# and enable Gateway API in the api.gateway and portal.gateway sections.
+# Gateway API is enabled by default. To use Ingress Controller instead,
+# disable Gateway API and enable Ingress in the api.ingress and portal.ingress sections.
+# See values-ingress.yaml for an example configuration using Ingress Controller.
 
 global:
   imageRegistry: ""
@@ -25,8 +26,9 @@ api:
     port: 8000
     targetPort: 8000
   
+  # Ingress Configuration (alternative to Gateway API)
   ingress:
-    enabled: true
+    enabled: false
     className: ""
     annotations: {}
     hosts:
@@ -36,9 +38,9 @@ api:
             pathType: Prefix
     tls: []
   
-  # Gateway API Configuration (alternative to Ingress)
+  # Gateway API Configuration (default)
   gateway:
-    enabled: false
+    enabled: true
     gatewayRef:
       name: ""
       namespace: ""
@@ -141,8 +143,9 @@ portal:
     port: 3000
     targetPort: 3000
   
+  # Ingress Configuration (alternative to Gateway API)
   ingress:
-    enabled: true
+    enabled: false
     className: ""
     annotations: {}
     hosts:
@@ -152,9 +155,9 @@ portal:
             pathType: Prefix
     tls: []
   
-  # Gateway API Configuration (alternative to Ingress)
+  # Gateway API Configuration (default)
   gateway:
-    enabled: false
+    enabled: true
     gatewayRef:
       name: ""
       namespace: ""

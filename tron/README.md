@@ -76,16 +76,16 @@ helm uninstall tron
 | `api.image.tag` | API image tag | `latest` |
 | `api.service.type` | API service type | `ClusterIP` |
 | `api.service.port` | API service port | `8000` |
-| `api.ingress.enabled` | Enable Ingress for API | `true` |
-| `api.gateway.enabled` | Enable Gateway API for API | `false` |
+| `api.ingress.enabled` | Enable Ingress for API | `false` |
+| `api.gateway.enabled` | Enable Gateway API for API | `true` |
 | `portal.enabled` | Enable Portal deployment | `true` |
 | `portal.replicaCount` | Number of Portal replicas | `2` |
 | `portal.image.repository` | Portal image repository | `grid-labs-tech/tron-portal` |
 | `portal.image.tag` | Portal image tag | `latest` |
 | `portal.service.type` | Portal service type | `ClusterIP` |
 | `portal.service.port` | Portal service port | `3000` |
-| `portal.ingress.enabled` | Enable Ingress for Portal | `true` |
-| `portal.gateway.enabled` | Enable Gateway API for Portal | `false` |
+| `portal.ingress.enabled` | Enable Ingress for Portal | `false` |
+| `portal.gateway.enabled` | Enable Gateway API for Portal | `true` |
 | `postgresql.enabled` | Enable PostgreSQL subchart | `true` |
 | `postgresql.auth.database` | Database name | `tron` |
 | `postgresql.auth.username` | Database username | `tron` |
@@ -124,48 +124,12 @@ api:
     targetMemoryUtilizationPercentage: 80
 ```
 
-### Ingress (Default)
+### Gateway API (Default)
 
-By default, the chart uses Ingress to expose services. To configure:
-
-```yaml
-api:
-  ingress:
-    enabled: true
-    className: nginx
-    hosts:
-      - host: api.tron.example.com
-        paths:
-          - path: /
-            pathType: Prefix
-    tls:
-      - secretName: tron-api-tls
-        hosts:
-          - api.tron.example.com
-
-portal:
-  ingress:
-    enabled: true
-    className: nginx
-    hosts:
-      - host: portal.tron.example.com
-        paths:
-          - path: /
-            pathType: Prefix
-    tls:
-      - secretName: tron-portal-tls
-        hosts:
-          - portal.tron.example.com
-```
-
-### Gateway API (Alternative)
-
-The chart also supports Kubernetes Gateway API as an alternative to Ingress. To use Gateway API:
+By default, the chart uses Kubernetes Gateway API to expose services. To configure:
 
 ```yaml
 api:
-  ingress:
-    enabled: false  # Disable Ingress
   gateway:
     enabled: true
     gatewayRef:
@@ -184,8 +148,6 @@ api:
           kind: Secret
 
 portal:
-  ingress:
-    enabled: false  # Disable Ingress
   gateway:
     enabled: true
     gatewayRef:
@@ -204,7 +166,47 @@ portal:
           kind: Secret
 ```
 
-**Note**: To use Gateway API, you need to have Gateway API installed in your cluster. The chart does not create the Gateway resource, only the HTTPRoutes that reference an existing Gateway.
+**Note**: To use Gateway API, you need to have Gateway API CRDs installed in your cluster. The chart does not create the Gateway resource, only the HTTPRoutes that reference an existing Gateway.
+
+### Ingress Controller (Alternative)
+
+The chart also supports traditional Ingress Controller as an alternative to Gateway API. To use Ingress:
+
+```yaml
+api:
+  gateway:
+    enabled: false  # Disable Gateway API
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: api.tron.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: tron-api-tls
+        hosts:
+          - api.tron.example.com
+
+portal:
+  gateway:
+    enabled: false  # Disable Gateway API
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: portal.tron.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: tron-portal-tls
+        hosts:
+          - portal.tron.example.com
+```
+
+See `values-ingress.yaml` for a complete example configuration using Ingress Controller.
 
 ### External Database
 
@@ -411,32 +413,34 @@ postgresql:
         memory: 4Gi
 
 api:
-  ingress:
+  gateway:
     enabled: true
-    className: nginx
-    hosts:
-      - host: api.tron.example.com
-        paths:
-          - path: /
-            pathType: Prefix
+    gatewayRef:
+      name: production-gateway
+      namespace: gateway-system
+    hostnames:
+      - api.tron.example.com
     tls:
-      - secretName: tron-api-tls
-        hosts:
-          - api.tron.example.com
+      enabled: true
+      mode: Terminate
+      certificateRefs:
+        - name: tron-api-tls
+          kind: Secret
 
 portal:
-  ingress:
+  gateway:
     enabled: true
-    className: nginx
-    hosts:
-      - host: portal.tron.example.com
-        paths:
-          - path: /
-            pathType: Prefix
+    gatewayRef:
+      name: production-gateway
+      namespace: gateway-system
+    hostnames:
+      - portal.tron.example.com
     tls:
-      - secretName: tron-portal-tls
-        hosts:
-          - portal.tron.example.com
+      enabled: true
+      mode: Terminate
+      certificateRefs:
+        - name: tron-portal-tls
+          kind: Secret
 
 networkPolicy:
   enabled: true
@@ -478,7 +482,7 @@ This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/g
 
 ### Chart Features
 
-- ✅ Support for Ingress (default) and Gateway API
+- ✅ Support for Gateway API (default) and Ingress Controller
 - ✅ Horizontal Pod Autoscaler (HPA)
 - ✅ Pod Disruption Budgets
 - ✅ Network Policies
