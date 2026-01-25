@@ -16,7 +16,7 @@ api:
     registry: ""
     repository: grid-labs-tech/tron-api
     tag: "latest"
-    pullPolicy: IfNotPresent
+    pullPolicy: Always
   
   replicaCount: 2
   
@@ -132,7 +132,7 @@ portal:
     registry: ""
     repository: grid-labs-tech/tron-portal
     tag: "latest"
-    pullPolicy: IfNotPresent
+    pullPolicy: Always
   
   replicaCount: 2
   
