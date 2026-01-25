@@ -2,8 +2,8 @@ apiVersion: v2
 name: tron
 description: An Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
 type: application
-version: 0.3.0
-appVersion: "0.5.0"
+version: 0.4.0
+appVersion: "0.6.0"
 home: https://github.com/grid-labs-tech/tron
 sources:
   - https://github.com/grid-labs-tech/tron
@@ -23,30 +23,22 @@ keywords:
   - ingress
 annotations:
   # Artifact Hub annotations
-  artifacthub.io/category: integration-and-delivery
+  # Valid categories: ai-machine-learning, database, integration-delivery,
+  # monitoring-logging, networking, security, storage, streaming-messaging
+  artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - kind: changed
-      description: Updated appVersion to 0.5.0
+    - kind: added
+      description: Setup wizard for initial system configuration
+    - kind: added
+      description: SKIP_SETUP environment variable for automated deployments
     - kind: fixed
-      description: Gateway API configuration for Traefik
-    - kind: fixed
-      description: Application creation form validation
-    - kind: added
-      description: Auto-inject version from release tags
-    - kind: fixed
-      description: ArtifactHub category annotation
-    - kind: added
-      description: PostgreSQL 16 with performance tuning
-    - kind: added
-      description: Nginx reverse proxy with SSL support
-    - kind: added
-      description: Production Docker Compose configuration
+      description: ArtifactHub category annotation (integration-delivery)
   artifacthub.io/license: Apache-2.0
   artifacthub.io/images: |
     - name: api
-      image: ghcr.io/grid-labs-tech/tron-api:0.5.0
+      image: ghcr.io/grid-labs-tech/tron-api:0.6.0
     - name: portal
-      image: ghcr.io/grid-labs-tech/tron-portal:0.5.0
+      image: ghcr.io/grid-labs-tech/tron-portal:0.6.0
   artifacthub.io/operator: "false"
   artifacthub.io/prerelease: "false"
   artifacthub.io/containsSecurityUpdates: "false"
