@@ -17,7 +17,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: latest
-    created: "2026-01-25T01:30:36.647399485Z"
+    created: "2026-01-25T01:34:52.412762527Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -26,7 +26,7 @@ entries:
     description: An Internal Developer Platform that simplifies application delivery
       on Kubernetes by providing a clean abstraction for workloads, networking, scaling,
       and exposure.
-    digest: 664b912a37c1b6fe3d777741d731f92a969c7b9286034f3dda413526505a82a6
+    digest: 18ea9eba10b4c44970032ce602b5033d0c16eeb2edfa321a54bcedf8633d0ebf
     home: https://github.com/grid-labs-tech/tron
     keywords:
     - kubernetes
@@ -71,7 +71,7 @@ entries:
       category: Platform
     apiVersion: v2
     appVersion: latest
-    created: "2026-01-25T01:30:36.652681338Z"
+    created: "2026-01-25T01:34:52.417117636Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -103,4 +103,4 @@ entries:
     urls:
     - https://grid-labs-tech.github.io/charts/tron/tron-0.1.0.tgz
     version: 0.1.0
-generated: "2026-01-25T01:30:36.641920011Z"
+generated: "2026-01-25T01:34:52.407071651Z"
