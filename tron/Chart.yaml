@@ -2,8 +2,8 @@ apiVersion: v2
 name: tron
 description: An Internal Developer Platform that simplifies application delivery on Kubernetes by providing a clean abstraction for workloads, networking, scaling, and exposure.
 type: application
-version: 0.1.0
-appVersion: "latest"
+version: 0.2.0
+appVersion: "0.4.0"
 home: https://github.com/grid-labs-tech/tron
 sources:
   - https://github.com/grid-labs-tech/tron
@@ -25,24 +25,23 @@ annotations:
   # Artifact Hub annotations
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Initial release of Tron Platform Helm chart
-    - Support for API and Portal deployments
-    - PostgreSQL subchart integration
-    - Gateway API and Ingress support
-    - Horizontal Pod Autoscaler (HPA) support
-    - Pod Disruption Budget (PDB) support
-    - Network Policy support
-    - ServiceMonitor for Prometheus integration
+    - kind: changed
+      description: Updated appVersion to 0.4.0
+    - kind: added
+      description: PostgreSQL 16 with performance tuning
+    - kind: added
+      description: Nginx reverse proxy with SSL support
+    - kind: added
+      description: Production Docker Compose configuration
   artifacthub.io/license: Apache-2.0
-  # artifacthub.io/images: Temporarily removed until container images are built and published
-  # Uncomment and update once images are available in a container registry:
-  # artifacthub.io/images: |
-  #   - name: api
-  #     image: grid-labs-tech/tron-api:latest
-  #   - name: portal
-  #     image: grid-labs-tech/tron-portal:latest
+  artifacthub.io/images: |
+    - name: api
+      image: ghcr.io/grid-labs-tech/tron-api:0.4.0
+    - name: portal
+      image: ghcr.io/grid-labs-tech/tron-portal:0.4.0
   artifacthub.io/operator: "false"
   artifacthub.io/prerelease: "false"
+  artifacthub.io/containsSecurityUpdates: "false"
 kubeVersion: ">=1.24.0"
 dependencies:
   - name: postgresql
