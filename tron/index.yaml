@@ -5,7 +5,7 @@ entries:
       category: Database
     apiVersion: v2
     appVersion: 15.1.0
-    created: "2026-01-25T22:15:40.397164496Z"
+    created: "2026-01-25T23:56:36.188062419Z"
     dependencies:
     - name: common
       repository: https://charts.bitnami.com/bitnami
@@ -56,7 +56,7 @@ entries:
       artifacthub.io/prerelease: "false"
     apiVersion: v2
     appVersion: 0.6.6
-    created: "2026-01-25T22:15:40.393064393Z"
+    created: "2026-01-25T23:56:36.184201817Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -65,7 +65,7 @@ entries:
     description: An Internal Developer Platform that simplifies application delivery
       on Kubernetes by providing a clean abstraction for workloads, networking, scaling,
       and exposure.
-    digest: 837739a0cd68492e8e89487de91b48e6311bdc7bf00e92ba5ab119aca2ae64d9
+    digest: 1520a68f55e34d9bbe8de02bee8c5691f0adcba3fd94818b74834f58c9b0c982
     home: https://github.com/grid-labs-tech/tron
     keywords:
     - kubernetes
@@ -88,4 +88,4 @@ entries:
     urls:
     - https://grid-labs-tech.github.io/charts/tron-0.6.6.tgz
     version: 0.6.6
-generated: "2026-01-25T22:15:40.387469609Z"
+generated: "2026-01-25T23:56:36.179698086Z"
