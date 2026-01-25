@@ -240,3 +240,17 @@ Generate API token secret if not provided
 {{- end }}
 {{- end }}
 {{- end }}
+
+{{/*
+Internal API URL (for Portal to access API via cluster Service)
+*/}}
+{{- define "tron.api.internalUrl" -}}
+{{- printf "http://%s-api:%d" (include "tron.fullname" .) (.Values.api.service.port | int) }}
+{{- end }}
+
+{{/*
+Internal Portal URL
+*/}}
+{{- define "tron.portal.internalUrl" -}}
+{{- printf "http://%s-portal:%d" (include "tron.fullname" .) (.Values.portal.service.port | int) }}
+{{- end }}

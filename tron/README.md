@@ -11,10 +11,10 @@ This Helm chart installs [Tron Platform](https://github.com/grid-labs-tech/tron)
 
 The architecture diagram above illustrates the complete Tron Platform deployment on Kubernetes, including:
 
-- **External Access**: Users and developers accessing the platform
-- **Ingress/Gateway API**: Traffic routing and TLS termination
-- **Frontend**: Portal service (React application)
-- **Backend**: API service (FastAPI)
+- **External Access**: Users and developers accessing the Portal
+- **Ingress/Gateway API**: Traffic routing and TLS termination (Portal only)
+- **Frontend**: Portal service (React application) - externally exposed
+- **Backend**: API service (FastAPI) - internal only, accessed via cluster Service
 - **Data Layer**: PostgreSQL database with persistent storage
 - **Configuration**: ConfigMaps and Secrets for application configuration
 - **Management**: HPA (autoscaling), PDB (high availability), and NetworkPolicy (security)
@@ -76,8 +76,8 @@ helm uninstall tron
 | `api.image.tag` | API image tag | `latest` |
 | `api.service.type` | API service type | `ClusterIP` |
 | `api.service.port` | API service port | `8000` |
-| `api.ingress.enabled` | Enable Ingress for API | `false` |
-| `api.gateway.enabled` | Enable Gateway API for API | `true` |
+| `api.ingress.enabled` | Enable Ingress for API (internal by default) | `false` |
+| `api.gateway.enabled` | Enable Gateway API for API (internal by default) | `false` |
 | `portal.enabled` | Enable Portal deployment | `true` |
 | `portal.replicaCount` | Number of Portal replicas | `2` |
 | `portal.image.repository` | Portal image repository | `grid-labs-tech/tron-portal` |
@@ -126,35 +126,17 @@ api:
 
 ### Gateway API (Default)
 
-By default, the chart uses Kubernetes Gateway API to expose services. To configure:
+By default, only the **Portal is exposed externally** via Gateway API. The API is internal-only and accessed by the Portal via cluster Service.
 
 ```yaml
-api:
+portal:
   gateway:
     enabled: true
     gatewayRef:
       name: my-gateway
       namespace: default  # Optional, uses release namespace if not specified
     hostnames:
-      - api.tron.example.com
-    rules:
-      - path: /
-        pathType: PathPrefix
-    tls:
-      enabled: true
-      mode: Terminate
-      certificateRefs:
-        - name: tron-api-tls
-          kind: Secret
-
-portal:
-  gateway:
-    enabled: true
-    gatewayRef:
-      name: my-gateway
-      namespace: default
-    hostnames:
-      - portal.tron.example.com
+      - tron.example.com
     rules:
       - path: /
         pathType: PathPrefix
@@ -168,27 +150,13 @@ portal:
 
 **Note**: To use Gateway API, you need to have Gateway API CRDs installed in your cluster. The chart does not create the Gateway resource, only the HTTPRoutes that reference an existing Gateway.
 
+See `values-gateway.yaml` for a complete example configuration.
+
 ### Ingress Controller (Alternative)
 
-The chart also supports traditional Ingress Controller as an alternative to Gateway API. To use Ingress:
+The chart also supports traditional Ingress Controller as an alternative to Gateway API. To use Ingress for the Portal:
 
 ```yaml
-api:
-  gateway:
-    enabled: false  # Disable Gateway API
-  ingress:
-    enabled: true
-    className: nginx
-    hosts:
-      - host: api.tron.example.com
-        paths:
-          - path: /
-            pathType: Prefix
-    tls:
-      - secretName: tron-api-tls
-        hosts:
-          - api.tron.example.com
-
 portal:
   gateway:
     enabled: false  # Disable Gateway API
@@ -196,14 +164,14 @@ portal:
     enabled: true
     className: nginx
     hosts:
-      - host: portal.tron.example.com
+      - host: tron.example.com
         paths:
           - path: /
             pathType: Prefix
     tls:
       - secretName: tron-portal-tls
         hosts:
-          - portal.tron.example.com
+          - tron.example.com
 ```
 
 See `values-ingress.yaml` for a complete example configuration using Ingress Controller.
@@ -399,6 +367,19 @@ portal:
     enabled: true
     minReplicas: 3
     maxReplicas: 15
+  gateway:
+    enabled: true
+    gatewayRef:
+      name: production-gateway
+      namespace: gateway-system
+    hostnames:
+      - tron.example.com
+    tls:
+      enabled: true
+      mode: Terminate
+      certificateRefs:
+        - name: tron-portal-tls
+          kind: Secret
 
 postgresql:
   primary:
@@ -411,36 +392,6 @@ postgresql:
       limits:
         cpu: 2000m
         memory: 4Gi
-
-api:
-  gateway:
-    enabled: true
-    gatewayRef:
-      name: production-gateway
-      namespace: gateway-system
-    hostnames:
-      - api.tron.example.com
-    tls:
-      enabled: true
-      mode: Terminate
-      certificateRefs:
-        - name: tron-api-tls
-          kind: Secret
-
-portal:
-  gateway:
-    enabled: true
-    gatewayRef:
-      name: production-gateway
-      namespace: gateway-system
-    hostnames:
-      - portal.tron.example.com
-    tls:
-      enabled: true
-      mode: Terminate
-      certificateRefs:
-        - name: tron-portal-tls
-          kind: Secret
 
 networkPolicy:
   enabled: true
@@ -482,7 +433,8 @@ This chart is available on [Artifact Hub](https://artifacthub.io/packages/helm/g
 
 ### Chart Features
 
-- ✅ Support for Gateway API (default) and Ingress Controller
+- ✅ Portal exposed via Gateway API (default) or Ingress Controller
+- ✅ API internal-only (accessed via cluster Service)
 - ✅ Horizontal Pod Autoscaler (HPA)
 - ✅ Pod Disruption Budgets
 - ✅ Network Policies

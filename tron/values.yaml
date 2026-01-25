@@ -1,9 +1,9 @@
 # Default values for tron
 # This is a YAML-formatted file.
 #
-# Gateway API is enabled by default. To use Ingress Controller instead,
-# disable Gateway API and enable Ingress in the api.ingress and portal.ingress sections.
-# See values-ingress.yaml for an example configuration using Ingress Controller.
+# Only the Portal is exposed externally by default (via Gateway API).
+# The API is internal-only and accessed by the Portal via cluster Service.
+# To use Ingress Controller instead of Gateway API, see values-ingress.yaml.
 
 global:
   imageRegistry: ""
@@ -26,7 +26,10 @@ api:
     port: 8000
     targetPort: 8000
   
-  # Ingress Configuration (alternative to Gateway API)
+  # API is internal-only by default (accessed via cluster Service)
+  # Enable ingress or gateway only if you need external API access
+  
+  # Ingress Configuration (disabled by default)
   ingress:
     enabled: false
     className: ""
@@ -38,9 +41,9 @@ api:
             pathType: Prefix
     tls: []
   
-  # Gateway API Configuration (default)
+  # Gateway API Configuration (disabled by default)
   gateway:
-    enabled: true
+    enabled: false
     gatewayRef:
       name: ""
       namespace: ""
@@ -149,20 +152,20 @@ portal:
     className: ""
     annotations: {}
     hosts:
-      - host: tron-portal.local
+      - host: tron.local
         paths:
           - path: /
             pathType: Prefix
     tls: []
   
-  # Gateway API Configuration (default)
+  # Gateway API Configuration (default for Portal)
   gateway:
     enabled: true
     gatewayRef:
       name: ""
       namespace: ""
     hostnames:
-      - tron-portal.local
+      - tron.local
     rules:
       - path: /
         pathType: PathPrefix
@@ -278,9 +281,10 @@ externalDatabase:
 
 # Application Configuration
 config:
-  # API Configuration
-  apiUrl: "http://tron-api:8000"
-  portalUrl: "http://tron-portal:3000"
+  # Internal URLs are auto-generated based on release name
+  # Override only if using external services
+  apiUrl: ""   # Leave empty to auto-generate: http://<release>-api:<port>
+  portalUrl: "" # Leave empty to auto-generate: http://<release>-portal:<port>
   
   # Database Configuration
   database:

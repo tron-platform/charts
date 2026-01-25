@@ -1,24 +1,6 @@
 # Example values for Gateway API with TLS enabled
-# Gateway API is enabled by default, this file shows a production-ready configuration
+# Only Portal is exposed externally, API is internal-only
 # Usage: helm install tron grid-labs-tech/tron -f values-gateway.yaml
-
-api:
-  gateway:
-    enabled: true
-    gatewayRef:
-      name: my-gateway        # Name of your Gateway resource
-      namespace: default      # Namespace where Gateway is deployed
-    hostnames:
-      - api.tron.example.com
-    rules:
-      - path: /
-        pathType: PathPrefix
-    tls:
-      enabled: true
-      mode: Terminate
-      certificateRefs:
-        - name: tron-api-tls
-          kind: Secret
 
 portal:
   gateway:
@@ -27,7 +9,7 @@ portal:
       name: my-gateway        # Name of your Gateway resource
       namespace: default      # Namespace where Gateway is deployed
     hostnames:
-      - portal.tron.example.com
+      - tron.example.com
     rules:
       - path: /
         pathType: PathPrefix

@@ -6,8 +6,8 @@ metadata:
   labels:
     {{- include "tron.labels" . | nindent 4 }}
 data:
-  API_URL: {{ .Values.config.apiUrl | quote }}
-  PORTAL_URL: {{ .Values.config.portalUrl | quote }}
+  API_URL: {{ .Values.config.apiUrl | default (include "tron.api.internalUrl" .) | quote }}
+  PORTAL_URL: {{ .Values.config.portalUrl | default (include "tron.portal.internalUrl" .) | quote }}
   DATABASE_HOST: {{ include "tron.database.host" . | quote }}
   DATABASE_PORT: {{ include "tron.database.port" . | quote }}
   DATABASE_NAME: {{ include "tron.database.name" . | quote }}
