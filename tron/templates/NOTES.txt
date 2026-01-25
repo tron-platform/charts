@@ -1,24 +1,14 @@
-1. Get the application URL by running these commands:
+🚀 Tron Platform has been successfully deployed!
 
-{{- if .Values.api.ingress.enabled }}
-{{- range $host := .Values.api.ingress.hosts }}
-  http{{ if $.Values.api.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}
-{{- end }}
-{{- else if contains "NodePort" .Values.api.service.type }}
-  export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "tron.fullname" . }}-api)
-  export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
-  echo http://$NODE_IP:$NODE_PORT
-{{- else if contains "LoadBalancer" .Values.api.service.type }}
-     NOTE: It may take a few minutes for the LoadBalancer IP to be available.
-           You can watch the status by running: 'kubectl get --namespace {{ .Release.Namespace }} svc -w {{ include "tron.fullname" . }}-api'
-  export SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ include "tron.fullname" . }}-api --template "{{"{{ range (index .status.loadBalancer.ingress 0) }}{{.}}{{ end }}"}}")
-  echo http://$SERVICE_IP:{{ .Values.api.service.port }}
-{{- else if contains "ClusterIP" .Values.api.service.type }}
-  echo "Run 'kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "tron.fullname" . }}-api {{ .Values.api.service.port }}:{{ .Values.api.service.port }}'"
-  echo "Access http://127.0.0.1:{{ .Values.api.service.port }}"
-{{- end }}
-
-{{- if .Values.portal.ingress.enabled }}
+{{- if .Values.portal.enabled }}
+================================
+ Portal Access
+================================
+{{- if .Values.portal.gatewayApi.enabled }}
+  Portal is exposed via Gateway API HTTPRoute.
+  Get the Gateway address:
+    kubectl get gateway -n {{ .Values.portal.gatewayApi.gatewayNamespace | default .Release.Namespace }} {{ .Values.portal.gatewayApi.gatewayName | default "tron-gateway" }}
+{{- else if .Values.portal.ingress.enabled }}
 {{- range $host := .Values.portal.ingress.hosts }}
   Portal: http{{ if $.Values.portal.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}
 {{- end }}
@@ -27,25 +17,42 @@
   export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
   echo Portal: http://$NODE_IP:$PORTAL_NODE_PORT
 {{- else if contains "LoadBalancer" .Values.portal.service.type }}
-     NOTE: It may take a few minutes for the LoadBalancer IP to be available.
-           You can watch the status by running: 'kubectl get --namespace {{ .Release.Namespace }} svc -w {{ include "tron.fullname" . }}-portal'
+  NOTE: It may take a few minutes for the LoadBalancer IP to be available.
+  kubectl get --namespace {{ .Release.Namespace }} svc -w {{ include "tron.fullname" . }}-portal
   export PORTAL_SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ include "tron.fullname" . }}-portal --template "{{"{{ range (index .status.loadBalancer.ingress 0) }}{{.}}{{ end }}"}}")
   echo Portal: http://$PORTAL_SERVICE_IP:{{ .Values.portal.service.port }}
 {{- else if contains "ClusterIP" .Values.portal.service.type }}
-  echo "Portal: Run 'kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "tron.fullname" . }}-portal {{ .Values.portal.service.port }}:{{ .Values.portal.service.port }}'"
-  echo "Access http://127.0.0.1:{{ .Values.portal.service.port }}"
+  kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "tron.fullname" . }}-portal {{ .Values.portal.service.port }}:{{ .Values.portal.service.port }}
+  Portal: http://127.0.0.1:{{ .Values.portal.service.port }}
+{{- end }}
 {{- end }}
 
-2. Default administrator credentials:
-   Email: {{ .Values.config.admin.email }}
-   Password: (Set via values.yaml - default: ChangeMe123!)
-   ⚠️  IMPORTANT: Change the default password in production!
+{{- if .Values.api.enabled }}
+================================
+ API Access (Internal)
+================================
+  The API is internal-only and accessed by the Portal via cluster Service.
+  
+  For debugging, use port-forward:
+    kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "tron.fullname" . }}-api {{ .Values.api.service.port }}:{{ .Values.api.service.port }}
+    API: http://127.0.0.1:{{ .Values.api.service.port }}
+    Docs: http://127.0.0.1:{{ .Values.api.service.port }}/docs
+{{- end }}
 
-3. API documentation is available at:
-   {{- if .Values.api.ingress.enabled }}
-   {{- range $host := .Values.api.ingress.hosts }}
-   http{{ if $.Values.api.ingress.tls }}s{{ end }}://{{ $host.host }}{{ (index $host.paths 0).path }}/docs
-   {{- end }}
-   {{- else }}
-   Run port-forward and access http://127.0.0.1:{{ .Values.api.service.port }}/docs
-   {{- end }}
+================================
+ Default Credentials
+================================
+  Email: {{ .Values.config.admin.email }}
+  Password: (Set via values.yaml)
+  
+  ⚠️  IMPORTANT: Change the default password in production!
+
+================================
+ Useful Commands
+================================
+  # Check pod status
+  kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+  
+  # View logs
+  kubectl logs -n {{ .Release.Namespace }} -l app.kubernetes.io/name=tron-api -f
+  kubectl logs -n {{ .Release.Namespace }} -l app.kubernetes.io/name=tron-portal -f
