@@ -15,7 +15,7 @@ api:
   image:
     registry: "ghcr.io"
     repository: grid-labs-tech/tron-api
-    tag: "0.6.6"
+    tag: "v0.7.0"
     pullPolicy: IfNotPresent
   replicaCount: 2
   service:
@@ -91,7 +91,7 @@ portal:
   image:
     registry: "ghcr.io"
     repository: grid-labs-tech/tron-portal
-    tag: "0.6.6"
+    tag: "v0.7.0"
     pullPolicy: IfNotPresent
   replicaCount: 2
   service:
